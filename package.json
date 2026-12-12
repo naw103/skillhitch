@@ -1,6 +1,6 @@
 {
     "name": "promps",
-    "version": "0.2.0",
+    "version": "0.2.1",
     "description": "Keep the prompts and skills you reuse, and use them in Claude Code, Codex and any MCP client.",
     "keywords": ["prompts", "prompt-library", "claude-code", "codex", "mcp", "cli"],
     "homepage": "https://promps.corgenlabs.com",

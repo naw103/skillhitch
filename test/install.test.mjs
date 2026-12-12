@@ -45,6 +45,15 @@ test('a skill that is already there is moved aside, and a link is not followed',
     writeFileSync(join(mine, 'SKILL.md'), 'my edits');
     assert.equal(readFileSync(join(install(skill(), mine), 'SKILL.md'), 'utf8'), 'my edits');
 
+    // Several in the same moment each keep their own copy...
+    const kept = [1, 2, 3].map((number) => {
+        writeFileSync(join(mine, 'SKILL.md'), `edit ${number}`);
+
+        return install(skill(), mine);
+    });
+
+    assert.deepEqual(kept.map((path) => readFileSync(join(path, 'SKILL.md'), 'utf8')), ['edit 1', 'edit 2', 'edit 3']);
+
     if (process.platform !== 'win32') {
         mkdirSync(elsewhere);
         writeFileSync(join(elsewhere, 'SKILL.md'), 'the original');
@@ -52,6 +61,23 @@ test('a skill that is already there is moved aside, and a link is not followed',
         install(skill(), join(root, 'linked'));
         assert.equal(readFileSync(join(elsewhere, 'SKILL.md'), 'utf8'), 'the original');
     }
+    delete process.env.PROMPS_HOME;
+});
+
+test('a skill on another disk is kept too', { skip: !process.env.OTHER_DISK }, () => {
+    process.env.PROMPS_HOME = join(process.env.OTHER_DISK, 'promps');
+
+    const root = folder();
+    const mine = join(root, 'deploy-check');
+
+    mkdirSync(join(mine, 'scripts'), { recursive: true });
+    writeFileSync(join(mine, 'scripts/run.sh'), 'my edits');
+
+    const kept = install(skill(), mine);
+
+    assert.ok(kept.startsWith(process.env.OTHER_DISK));
+    assert.equal(readFileSync(join(kept, 'scripts/run.sh'), 'utf8'), 'my edits');
+    assert.equal(existsSync(join(mine, 'scripts')), false);
     delete process.env.PROMPS_HOME;
 });
 
