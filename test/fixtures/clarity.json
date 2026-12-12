@@ -1,0 +1,824 @@
+[
+    {
+        "text": "Review this {{language}} code for security vulnerabilities.\nFocus on {{focus}}.\n\nFor each issue: file and line, severity (high/med/low), why it is exploitable, and a minimal fix.\nSkip style comments. If nothing is found, say so.",
+        "expected": {
+            "score": 91,
+            "checks": [
+                {
+                    "level": "ok",
+                    "label": "Clear task",
+                    "note": "Says what to do in specific terms."
+                },
+                {
+                    "level": "ok",
+                    "label": "Output format defined",
+                    "note": "Says how the answer should be laid out."
+                },
+                {
+                    "level": "ok",
+                    "label": "Scope boundary",
+                    "note": "Says what to leave out or leave alone."
+                },
+                {
+                    "level": "ok",
+                    "label": "Success criteria",
+                    "note": "Covers how to check the result, or what to do when unsure."
+                },
+                {
+                    "level": "warn",
+                    "label": "Length unbounded",
+                    "note": "Say how long the answer, or each part, should be."
+                },
+                {
+                    "level": "warn",
+                    "label": "No example",
+                    "note": "One sample of a good answer calibrates the rest."
+                }
+            ],
+            "questions": [],
+            "rewrite": null,
+            "rewrite_score": null
+        }
+    },
+    {
+        "text": "Before writing any code for {{task}}, produce a plan under 15 lines: files you will touch, the order of changes, and what could break.\nWait for my approval before editing.",
+        "expected": {
+            "score": 86,
+            "checks": [
+                {
+                    "level": "ok",
+                    "label": "Clear task",
+                    "note": "Says what to do in specific terms."
+                },
+                {
+                    "level": "ok",
+                    "label": "Output format defined",
+                    "note": "Says how the answer should be laid out."
+                },
+                {
+                    "level": "ok",
+                    "label": "Scope boundary",
+                    "note": "Says what to leave out or leave alone."
+                },
+                {
+                    "level": "warn",
+                    "label": "No success criteria",
+                    "note": "Say how to confirm the result, or to flag doubt."
+                },
+                {
+                    "level": "ok",
+                    "label": "Length limit",
+                    "note": "The size of the answer is bounded."
+                },
+                {
+                    "level": "warn",
+                    "label": "No example",
+                    "note": "One sample of a good answer calibrates the rest."
+                }
+            ],
+            "questions": [
+                "How will you know the result is right?"
+            ],
+            "rewrite": null,
+            "rewrite_score": null
+        }
+    },
+    {
+        "text": "Write a pull request description for this diff:\n\n{{diff}}\n\nSections: Summary (2 sentences), Changes (bullets), Risk, How to test. Plain language, no marketing tone.",
+        "expected": {
+            "score": 86,
+            "checks": [
+                {
+                    "level": "ok",
+                    "label": "Clear task",
+                    "note": "Says what to do in specific terms."
+                },
+                {
+                    "level": "ok",
+                    "label": "Output format defined",
+                    "note": "Says how the answer should be laid out."
+                },
+                {
+                    "level": "warn",
+                    "label": "Scope unclear",
+                    "note": "Nothing says what is off limits."
+                },
+                {
+                    "level": "ok",
+                    "label": "Success criteria",
+                    "note": "Covers how to check the result, or what to do when unsure."
+                },
+                {
+                    "level": "ok",
+                    "label": "Length limit",
+                    "note": "The size of the answer is bounded."
+                }
+            ],
+            "questions": [
+                "What should it leave out, or leave alone?"
+            ],
+            "rewrite": null,
+            "rewrite_score": null
+        }
+    },
+    {
+        "text": "Write a commit message for {{diff}}. Imperative subject under 60 chars, blank line, then why the change was needed.",
+        "expected": {
+            "score": 82,
+            "checks": [
+                {
+                    "level": "ok",
+                    "label": "Clear task",
+                    "note": "Says what to do in specific terms."
+                },
+                {
+                    "level": "ok",
+                    "label": "Output format defined",
+                    "note": "Says how the answer should be laid out."
+                },
+                {
+                    "level": "warn",
+                    "label": "Scope unclear",
+                    "note": "Nothing says what is off limits."
+                },
+                {
+                    "level": "ok",
+                    "label": "Success criteria",
+                    "note": "Covers how to check the result, or what to do when unsure."
+                },
+                {
+                    "level": "ok",
+                    "label": "Length limit",
+                    "note": "The size of the answer is bounded."
+                }
+            ],
+            "questions": [
+                "What should it leave out, or leave alone?"
+            ],
+            "rewrite": null,
+            "rewrite_score": null
+        }
+    },
+    {
+        "text": "From this spec, list test cases as a table: name, input, expected output, why it matters. Include edge cases and one failure case per requirement.\n\n{{spec}}",
+        "expected": {
+            "score": 81,
+            "checks": [
+                {
+                    "level": "ok",
+                    "label": "Clear task",
+                    "note": "Says what to do in specific terms."
+                },
+                {
+                    "level": "ok",
+                    "label": "Output format defined",
+                    "note": "Says how the answer should be laid out."
+                },
+                {
+                    "level": "warn",
+                    "label": "Scope unclear",
+                    "note": "Nothing says what is off limits."
+                },
+                {
+                    "level": "ok",
+                    "label": "Success criteria",
+                    "note": "Covers how to check the result, or what to do when unsure."
+                },
+                {
+                    "level": "warn",
+                    "label": "Length unbounded",
+                    "note": "Say how long the answer, or each part, should be."
+                }
+            ],
+            "questions": [
+                "What should it leave out, or leave alone?"
+            ],
+            "rewrite": null,
+            "rewrite_score": null
+        }
+    },
+    {
+        "text": "Review this {{db}} migration for production risk: locks, long rewrites, irreversible steps, and missing backfills. Suggest a safer sequence if needed, and say so if it is already safe.\n\n{{migration}}",
+        "expected": {
+            "score": 81,
+            "checks": [
+                {
+                    "level": "ok",
+                    "label": "Clear task",
+                    "note": "Says what to do in specific terms."
+                },
+                {
+                    "level": "ok",
+                    "label": "Output format defined",
+                    "note": "Says how the answer should be laid out."
+                },
+                {
+                    "level": "warn",
+                    "label": "Scope unclear",
+                    "note": "Nothing says what is off limits."
+                },
+                {
+                    "level": "ok",
+                    "label": "Success criteria",
+                    "note": "Covers how to check the result, or what to do when unsure."
+                },
+                {
+                    "level": "warn",
+                    "label": "Length unbounded",
+                    "note": "Say how long the answer, or each part, should be."
+                },
+                {
+                    "level": "warn",
+                    "label": "No example",
+                    "note": "One sample of a good answer calibrates the rest."
+                }
+            ],
+            "questions": [
+                "What should it leave out, or leave alone?"
+            ],
+            "rewrite": null,
+            "rewrite_score": null
+        }
+    },
+    {
+        "text": "Explain {{concept}} to {{audience}}.\nStart with the one-sentence version, then the mental model, then one concrete example from a real codebase, then the common mistake people make.",
+        "expected": {
+            "score": 80,
+            "checks": [
+                {
+                    "level": "ok",
+                    "label": "Clear task",
+                    "note": "Says what to do in specific terms."
+                },
+                {
+                    "level": "ok",
+                    "label": "Output format defined",
+                    "note": "Says how the answer should be laid out."
+                },
+                {
+                    "level": "warn",
+                    "label": "Scope unclear",
+                    "note": "Nothing says what is off limits."
+                },
+                {
+                    "level": "warn",
+                    "label": "No success criteria",
+                    "note": "Say how to confirm the result, or to flag doubt."
+                },
+                {
+                    "level": "ok",
+                    "label": "Length limit",
+                    "note": "The size of the answer is bounded."
+                },
+                {
+                    "level": "ok",
+                    "label": "Example included",
+                    "note": "An example or a request for one anchors the answer."
+                }
+            ],
+            "questions": [
+                "What should it leave out, or leave alone?",
+                "How will you know the result is right?"
+            ],
+            "rewrite": null,
+            "rewrite_score": null
+        }
+    },
+    {
+        "text": "I want to write about {{topic}}. Ask me up to 6 questions, one at a time, and wait for each answer, to find what I actually think. Then draft an outline using my answers only.",
+        "expected": {
+            "score": 86,
+            "checks": [
+                {
+                    "level": "ok",
+                    "label": "Clear task",
+                    "note": "Says what to do in specific terms."
+                },
+                {
+                    "level": "ok",
+                    "label": "Output format defined",
+                    "note": "Says how the answer should be laid out."
+                },
+                {
+                    "level": "ok",
+                    "label": "Scope boundary",
+                    "note": "Says what to leave out or leave alone."
+                },
+                {
+                    "level": "warn",
+                    "label": "No success criteria",
+                    "note": "Say how to confirm the result, or to flag doubt."
+                },
+                {
+                    "level": "ok",
+                    "label": "Length limit",
+                    "note": "The size of the answer is bounded."
+                },
+                {
+                    "level": "warn",
+                    "label": "No example",
+                    "note": "One sample of a good answer calibrates the rest."
+                }
+            ],
+            "questions": [
+                "How will you know the result is right?"
+            ],
+            "rewrite": null,
+            "rewrite_score": null
+        }
+    },
+    {
+        "text": "Summarize this thread for someone who missed it: decisions made, open questions, and who owns what. Under 120 words.\n\n{{thread}}",
+        "expected": {
+            "score": 76,
+            "checks": [
+                {
+                    "level": "ok",
+                    "label": "Clear task",
+                    "note": "Says what to do in specific terms."
+                },
+                {
+                    "level": "ok",
+                    "label": "Output format defined",
+                    "note": "Says how the answer should be laid out."
+                },
+                {
+                    "level": "warn",
+                    "label": "Scope unclear",
+                    "note": "Nothing says what is off limits."
+                },
+                {
+                    "level": "warn",
+                    "label": "No success criteria",
+                    "note": "Say how to confirm the result, or to flag doubt."
+                },
+                {
+                    "level": "ok",
+                    "label": "Length limit",
+                    "note": "The size of the answer is bounded."
+                }
+            ],
+            "questions": [
+                "What should it leave out, or leave alone?",
+                "How will you know the result is right?"
+            ],
+            "rewrite": null,
+            "rewrite_score": null
+        }
+    },
+    {
+        "text": "Given this {{dialect}} schema:\n\n{{schema}}\n\nWrite a query that answers: {{question}}. Explain any join you are unsure about.",
+        "expected": {
+            "score": 63,
+            "checks": [
+                {
+                    "level": "ok",
+                    "label": "Clear task",
+                    "note": "Says what to do in specific terms."
+                },
+                {
+                    "level": "warn",
+                    "label": "Output format missing",
+                    "note": "Name the sections, columns or shape you want back."
+                },
+                {
+                    "level": "warn",
+                    "label": "Scope unclear",
+                    "note": "Nothing says what is off limits."
+                },
+                {
+                    "level": "ok",
+                    "label": "Success criteria",
+                    "note": "Covers how to check the result, or what to do when unsure."
+                },
+                {
+                    "level": "warn",
+                    "label": "Length unbounded",
+                    "note": "Say how long the answer, or each part, should be."
+                }
+            ],
+            "questions": [
+                "How should the answer be laid out?",
+                "What should it leave out, or leave alone?"
+            ],
+            "rewrite": "Given this {{dialect}} schema:\n\n{{schema}}\n\nWrite a query that answers: {{question}}. Explain any join you are unsure about.\n\nFormat: {{format}}\n\nKeep to this request only. Do not change or add anything else without saying why.",
+            "rewrite_score": 91
+        }
+    },
+    {
+        "text": "fix the bug in {{file}}",
+        "expected": {
+            "score": 25,
+            "checks": [
+                {
+                    "level": "bad",
+                    "label": "Which bug?",
+                    "note": "No error message, symptom, or expected behaviour."
+                },
+                {
+                    "level": "warn",
+                    "label": "Output format missing",
+                    "note": "Name the sections, columns or shape you want back."
+                },
+                {
+                    "level": "warn",
+                    "label": "Scope unclear",
+                    "note": "Nothing says what is off limits."
+                },
+                {
+                    "level": "bad",
+                    "label": "No success criteria",
+                    "note": "Nothing says how to confirm the result."
+                }
+            ],
+            "questions": [
+                "Which error? Paste the message or describe the symptom.",
+                "What should happen instead?",
+                "How should the answer be laid out?"
+            ],
+            "rewrite": "fix the bug in {{file}}.\n\nSymptom: {{symptom}}\nExpected: {{expected}}\n\nFind the root cause before editing.\n\nKeep to this request only. Do not change or add anything else without saying why.\n\nFinish by stating how to verify the result, and flag anything you are unsure about.",
+            "rewrite_score": 77
+        }
+    },
+    {
+        "text": "",
+        "expected": {
+            "score": 0,
+            "checks": [
+                {
+                    "level": "bad",
+                    "label": "Task unclear",
+                    "note": "Say what you want done and what “done” looks like."
+                },
+                {
+                    "level": "warn",
+                    "label": "Output format missing",
+                    "note": "Name the sections, columns or shape you want back."
+                },
+                {
+                    "level": "warn",
+                    "label": "Scope unclear",
+                    "note": "Nothing says what is off limits."
+                },
+                {
+                    "level": "bad",
+                    "label": "No success criteria",
+                    "note": "Nothing says how to confirm the result."
+                }
+            ],
+            "questions": [
+                "What exactly should be produced, and for whom?",
+                "What context does the model need that it cannot guess?",
+                "How should the answer be laid out?"
+            ],
+            "rewrite": null,
+            "rewrite_score": null
+        }
+    },
+    {
+        "text": "hello",
+        "expected": {
+            "score": 20,
+            "checks": [
+                {
+                    "level": "bad",
+                    "label": "Task unclear",
+                    "note": "Say what you want done and what “done” looks like."
+                },
+                {
+                    "level": "warn",
+                    "label": "Output format missing",
+                    "note": "Name the sections, columns or shape you want back."
+                },
+                {
+                    "level": "warn",
+                    "label": "Scope unclear",
+                    "note": "Nothing says what is off limits."
+                },
+                {
+                    "level": "bad",
+                    "label": "No success criteria",
+                    "note": "Nothing says how to confirm the result."
+                }
+            ],
+            "questions": [
+                "What exactly should be produced, and for whom?",
+                "What context does the model need that it cannot guess?",
+                "How should the answer be laid out?"
+            ],
+            "rewrite": "hello.\n\nContext: {{context}}\nGoal: {{goal}}\n\nFormat: {{format}}\n\nKeep to this request only. Do not change or add anything else without saying why.\n\nFinish by stating how to verify the result, and flag anything you are unsure about.",
+            "rewrite_score": 91
+        }
+    },
+    {
+        "text": "Write a poem",
+        "expected": {
+            "score": 30,
+            "checks": [
+                {
+                    "level": "warn",
+                    "label": "Task is thin",
+                    "note": "Say more about what you want done and to what."
+                },
+                {
+                    "level": "warn",
+                    "label": "Output format missing",
+                    "note": "Name the sections, columns or shape you want back."
+                },
+                {
+                    "level": "warn",
+                    "label": "Scope unclear",
+                    "note": "Nothing says what is off limits."
+                },
+                {
+                    "level": "bad",
+                    "label": "No success criteria",
+                    "note": "Nothing says how to confirm the result."
+                }
+            ],
+            "questions": [
+                "What exactly should be produced, and for whom?",
+                "What context does the model need that it cannot guess?",
+                "How should the answer be laid out?"
+            ],
+            "rewrite": "Write a poem.\n\nContext: {{context}}\nGoal: {{goal}}\n\nFormat: {{format}}\n\nKeep to this request only. Do not change or add anything else without saying why.\n\nFinish by stating how to verify the result, and flag anything you are unsure about.",
+            "rewrite_score": 91
+        }
+    },
+    {
+        "text": "make it better",
+        "expected": {
+            "score": 22,
+            "checks": [
+                {
+                    "level": "warn",
+                    "label": "Task is thin",
+                    "note": "Say more about what you want done and to what."
+                },
+                {
+                    "level": "warn",
+                    "label": "Output format missing",
+                    "note": "Name the sections, columns or shape you want back."
+                },
+                {
+                    "level": "warn",
+                    "label": "Scope unclear",
+                    "note": "Nothing says what is off limits."
+                },
+                {
+                    "level": "bad",
+                    "label": "No success criteria",
+                    "note": "Nothing says how to confirm the result."
+                }
+            ],
+            "questions": [
+                "What exactly should be produced, and for whom?",
+                "What context does the model need that it cannot guess?",
+                "How should the answer be laid out?"
+            ],
+            "rewrite": "make it better.\n\nContext: {{context}}\nGoal: {{goal}}\n\nFormat: {{format}}\n\nKeep to this request only. Do not change or add anything else without saying why.\n\nFinish by stating how to verify the result, and flag anything you are unsure about.",
+            "rewrite_score": 91
+        }
+    },
+    {
+        "text": "Describe the task for {{input}}",
+        "expected": {
+            "score": 33,
+            "checks": [
+                {
+                    "level": "warn",
+                    "label": "Task is thin",
+                    "note": "Say more about what you want done and to what."
+                },
+                {
+                    "level": "warn",
+                    "label": "Output format missing",
+                    "note": "Name the sections, columns or shape you want back."
+                },
+                {
+                    "level": "warn",
+                    "label": "Scope unclear",
+                    "note": "Nothing says what is off limits."
+                },
+                {
+                    "level": "bad",
+                    "label": "No success criteria",
+                    "note": "Nothing says how to confirm the result."
+                }
+            ],
+            "questions": [
+                "What exactly should be produced, and for whom?",
+                "What context does the model need that it cannot guess?",
+                "How should the answer be laid out?"
+            ],
+            "rewrite": "Describe the task for {{input}}.\n\nContext: {{context}}\nGoal: {{goal}}\n\nFormat: {{format}}\n\nKeep to this request only. Do not change or add anything else without saying why.\n\nFinish by stating how to verify the result, and flag anything you are unsure about.",
+            "rewrite_score": 91
+        }
+    },
+    {
+        "text": "fix the bug in {{file}}.\n\nSymptom: {{symptom}}\nExpected: {{expected}}\n\nFind the root cause before editing.\n\nKeep to this request only. Do not change or add anything else without saying why.",
+        "expected": {
+            "score": 77,
+            "checks": [
+                {
+                    "level": "ok",
+                    "label": "Clear task",
+                    "note": "Says what to do in specific terms."
+                },
+                {
+                    "level": "warn",
+                    "label": "Output format missing",
+                    "note": "Name the sections, columns or shape you want back."
+                },
+                {
+                    "level": "ok",
+                    "label": "Scope boundary",
+                    "note": "Says what to leave out or leave alone."
+                },
+                {
+                    "level": "ok",
+                    "label": "Success criteria",
+                    "note": "Covers how to check the result, or what to do when unsure."
+                },
+                {
+                    "level": "warn",
+                    "label": "Length unbounded",
+                    "note": "Say how long the answer, or each part, should be."
+                },
+                {
+                    "level": "warn",
+                    "label": "No example",
+                    "note": "One sample of a good answer calibrates the rest."
+                }
+            ],
+            "questions": [
+                "How should the answer be laid out?"
+            ],
+            "rewrite": null,
+            "rewrite_score": null
+        }
+    },
+    {
+        "text": "Suggest clearer names for the identifiers in {{snippet}}. Keep public API names unchanged.",
+        "expected": {
+            "score": 63,
+            "checks": [
+                {
+                    "level": "ok",
+                    "label": "Clear task",
+                    "note": "Says what to do in specific terms."
+                },
+                {
+                    "level": "warn",
+                    "label": "Output format missing",
+                    "note": "Name the sections, columns or shape you want back."
+                },
+                {
+                    "level": "ok",
+                    "label": "Scope boundary",
+                    "note": "Says what to leave out or leave alone."
+                },
+                {
+                    "level": "warn",
+                    "label": "No success criteria",
+                    "note": "Say how to confirm the result, or to flag doubt."
+                },
+                {
+                    "level": "warn",
+                    "label": "Length unbounded",
+                    "note": "Say how long the answer, or each part, should be."
+                }
+            ],
+            "questions": [
+                "How should the answer be laid out?",
+                "How will you know the result is right?"
+            ],
+            "rewrite": "Suggest clearer names for the identifiers in {{snippet}}. Keep public API names unchanged.\n\nFormat: {{format}}\n\nFinish by stating how to verify the result, and flag anything you are unsure about.",
+            "rewrite_score": 91
+        }
+    },
+    {
+        "text": "Turn these notes into a weekly update for {{team}}:\n\n{{notes}}\n\nShipped, In progress, Blocked. Under 150 words.",
+        "expected": {
+            "score": 72,
+            "checks": [
+                {
+                    "level": "ok",
+                    "label": "Clear task",
+                    "note": "Says what to do in specific terms."
+                },
+                {
+                    "level": "ok",
+                    "label": "Output format defined",
+                    "note": "Says how the answer should be laid out."
+                },
+                {
+                    "level": "warn",
+                    "label": "Scope unclear",
+                    "note": "Nothing says what is off limits."
+                },
+                {
+                    "level": "warn",
+                    "label": "No success criteria",
+                    "note": "Say how to confirm the result, or to flag doubt."
+                },
+                {
+                    "level": "ok",
+                    "label": "Length limit",
+                    "note": "The size of the answer is bounded."
+                }
+            ],
+            "questions": [
+                "What should it leave out, or leave alone?",
+                "How will you know the result is right?"
+            ],
+            "rewrite": "Turn these notes into a weekly update for {{team}}:\n\n{{notes}}\n\nShipped, In progress, Blocked. Under 150 words.\n\nKeep to this request only. Do not change or add anything else without saying why.\n\nFinish by stating how to verify the result, and flag anything you are unsure about.",
+            "rewrite_score": 96
+        }
+    },
+    {
+        "text": "Explain {{regex}} piece by piece, then give 3 strings it matches and 3 it does not.",
+        "expected": {
+            "score": 58,
+            "checks": [
+                {
+                    "level": "ok",
+                    "label": "Clear task",
+                    "note": "Says what to do in specific terms."
+                },
+                {
+                    "level": "warn",
+                    "label": "Output format missing",
+                    "note": "Name the sections, columns or shape you want back."
+                },
+                {
+                    "level": "warn",
+                    "label": "Scope unclear",
+                    "note": "Nothing says what is off limits."
+                },
+                {
+                    "level": "warn",
+                    "label": "No success criteria",
+                    "note": "Say how to confirm the result, or to flag doubt."
+                },
+                {
+                    "level": "ok",
+                    "label": "Length limit",
+                    "note": "The size of the answer is bounded."
+                }
+            ],
+            "questions": [
+                "How should the answer be laid out?",
+                "What should it leave out, or leave alone?",
+                "How will you know the result is right?"
+            ],
+            "rewrite": "Explain {{regex}} piece by piece, then give 3 strings it matches and 3 it does not.\n\nFormat: {{format}}\n\nKeep to this request only. Do not change or add anything else without saying why.\n\nFinish by stating how to verify the result, and flag anything you are unsure about.",
+            "rewrite_score": 96
+        }
+    },
+    {
+        "text": "Résumé: don’t change names — “quotes” and emoji 🎉 are fine, e.g. in {{ spaced }}",
+        "expected": {
+            "score": 45,
+            "checks": [
+                {
+                    "level": "bad",
+                    "label": "Task unclear",
+                    "note": "Say what you want done and what “done” looks like."
+                },
+                {
+                    "level": "warn",
+                    "label": "Output format missing",
+                    "note": "Name the sections, columns or shape you want back."
+                },
+                {
+                    "level": "ok",
+                    "label": "Scope boundary",
+                    "note": "Says what to leave out or leave alone."
+                },
+                {
+                    "level": "warn",
+                    "label": "No success criteria",
+                    "note": "Say how to confirm the result, or to flag doubt."
+                },
+                {
+                    "level": "warn",
+                    "label": "Length unbounded",
+                    "note": "Say how long the answer, or each part, should be."
+                },
+                {
+                    "level": "ok",
+                    "label": "Example included",
+                    "note": "An example or a request for one anchors the answer."
+                }
+            ],
+            "questions": [
+                "What exactly should be produced, and for whom?",
+                "What context does the model need that it cannot guess?",
+                "How should the answer be laid out?"
+            ],
+            "rewrite": "Résumé: don’t change names — “quotes” and emoji 🎉 are fine, e.g. in {{ spaced }}\n\nContext: {{context}}\nGoal: {{goal}}\n\nFormat: {{format}}\n\nFinish by stating how to verify the result, and flag anything you are unsure about.",
+            "rewrite_score": 73
+        }
+    }
+]

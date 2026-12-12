@@ -1,0 +1,5 @@
+{
+    "mcpServers": {
+        "promps": { "type": "http", "url": "https://promps.corgenlabs.com/mcp" }
+    }
+}

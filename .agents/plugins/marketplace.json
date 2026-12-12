@@ -1,0 +1,12 @@
+{
+    "name": "promps",
+    "interface": { "displayName": "Promps" },
+    "plugins": [
+        {
+            "name": "promps",
+            "source": { "source": "local", "path": "./plugins/promps" },
+            "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+            "category": "Productivity"
+        }
+    ]
+}

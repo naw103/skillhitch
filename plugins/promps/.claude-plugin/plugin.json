@@ -1,0 +1,10 @@
+{
+    "name": "promps",
+    "version": "0.1.0",
+    "description": "Run, search, save and improve the prompts in your Promps library.",
+    "author": { "name": "Corgen Labs", "url": "https://promps.corgenlabs.com" },
+    "homepage": "https://promps.corgenlabs.com",
+    "repository": "https://github.com/naw103/promps",
+    "license": "MIT",
+    "keywords": ["prompts", "prompt-library", "mcp"]
+}

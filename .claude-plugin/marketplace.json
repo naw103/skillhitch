@@ -1,0 +1,14 @@
+{
+    "name": "promps",
+    "description": "Promps: keep the prompts you reuse, and run them in Claude Code.",
+    "owner": { "name": "Corgen Labs", "url": "https://promps.corgenlabs.com" },
+    "plugins": [
+        {
+            "name": "promps",
+            "source": "./plugins/promps",
+            "description": "Run, search, save and improve the prompts in your Promps library.",
+            "category": "productivity",
+            "homepage": "https://promps.corgenlabs.com"
+        }
+    ]
+}
