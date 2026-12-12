@@ -76,11 +76,11 @@ test('commands and prompts are found, and skills are marked', () => {
     writeFileSync(join(home, '.codex/prompts/plan.md'), 'Plan it');
 
     assert.deepEqual(
-        find(sources(home)).map(({ title, body, skill }) => [title, body, skill]),
+        find(sources(home)).map(({ title, body, kind }) => [title, body, kind]),
         [
-            ['Fix issue', 'Fix issue {{arguments}}', false],
-            ['Deploy check', 'Check it', true],
-            ['Plan', 'Plan it', false],
+            ['Fix issue', 'Fix issue {{arguments}}', undefined],
+            ['Deploy check', '---\nname: deploy-check\n---\nCheck it', 'skill'],
+            ['Plan', 'Plan it', undefined],
         ],
     );
     assert.equal(fromToolFile('a/b.md', ''), null);

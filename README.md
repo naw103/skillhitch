@@ -1,6 +1,6 @@
 # Promps
 
-Keep the prompts you reuse, check that they're clear, and run them in Claude Code, Codex and any MCP client.
+Keep the prompts and skills you reuse, check that they're clear, and use them in Claude Code, Codex and any MCP client.
 
 This repository holds everything that runs on your computer: the `promps` command, an MCP server, and the plugin for Claude Code and Codex. It works on its own, with your prompts as Markdown files. Sign in to a free account at [promps.corgenlabs.com](https://promps.corgenlabs.com) to have the same library everywhere, see which prompts you use most, and share them.
 
@@ -35,6 +35,19 @@ promps run plan-before-you-code --var task="add rate limiting" --in claude
 ```
 
 Already have commands and prompts in Claude Code or Codex? `promps import` finds them, shows you the list and asks before it copies anything.
+
+## Skills
+
+Install a skill from your library, or one someone has shared:
+
+```bash
+promps install release-notes
+promps install @author/release-notes --to codex
+```
+
+It shows the skill's files and anything in it that can run by itself, then asks. A shared skill is someone else's code: read it first. Installing over a skill moves the old one to `~/.promps/replaced`.
+
+Add `--project` to install only for the project you're in. `promps import --skills` copies the skills you already have, with their text files, to your account. Hidden files are left out.
 
 ## Claude Code
 

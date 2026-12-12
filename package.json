@@ -1,7 +1,7 @@
 {
     "name": "promps",
-    "version": "0.1.0",
-    "description": "Keep the prompts you reuse, score their clarity, and run them in Claude Code, Codex and any MCP client.",
+    "version": "0.2.0",
+    "description": "Keep the prompts and skills you reuse, and use them in Claude Code, Codex and any MCP client.",
     "keywords": ["prompts", "prompt-library", "claude-code", "codex", "mcp", "cli"],
     "homepage": "https://promps.corgenlabs.com",
     "repository": { "type": "git", "url": "git+https://github.com/naw103/promps.git" },
