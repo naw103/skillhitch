@@ -9,7 +9,7 @@ import { LocalLibrary } from '../lib/library.mjs';
 import { handle } from '../lib/mcp.mjs';
 import { address } from '../lib/settings.mjs';
 
-const folder = () => mkdtempSync(join(tmpdir(), 'promps-'));
+const folder = () => mkdtempSync(join(tmpdir(), 'skillhitch-'));
 const library = () => new LocalLibrary(join(folder(), 'prompts'));
 
 test('a prompt is saved, changed, found and deleted', async () => {
@@ -95,9 +95,9 @@ test('importing twice adds nothing new', async () => {
 });
 
 test('a sign-in is never sent over plain http to another computer', () => {
-    assert.equal(address('https://promps.example/'), 'https://promps.example');
+    assert.equal(address('https://skillhitch.example/'), 'https://skillhitch.example');
     assert.equal(address('http://localhost:8000'), 'http://localhost:8000');
-    assert.throws(() => address('http://promps.example'));
+    assert.throws(() => address('http://skillhitch.example'));
 });
 
 test('an MCP client can list, fill, save and check prompts', async () => {

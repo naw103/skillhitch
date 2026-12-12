@@ -1,0 +1,10 @@
+{
+    "name": "skillhitch",
+    "version": "0.3.0",
+    "description": "Run, search, save and improve the prompts and skills in your SkillHitch library.",
+    "author": { "name": "Corgen Labs", "url": "https://skillhitch.com" },
+    "homepage": "https://skillhitch.com",
+    "repository": "https://github.com/naw103/skillhitch",
+    "license": "MIT",
+    "keywords": ["prompts", "prompt-library", "mcp"]
+}

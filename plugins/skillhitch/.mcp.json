@@ -1,0 +1,5 @@
+{
+    "mcpServers": {
+        "skillhitch": { "type": "http", "url": "https://skillhitch.com/mcp" }
+    }
+}

@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import { find, sources } from '../lib/import.mjs';
 import { checkFiles, destination, install, plain, summary } from '../lib/install.mjs';
 
-const folder = () => mkdtempSync(join(tmpdir(), 'promps-'));
+const folder = () => mkdtempSync(join(tmpdir(), 'skillhitch-'));
 const skill = (files = []) => ({ slug: 'deploy-check', title: 'Deploy check', description: 'Checks it', source: '---\nname: deploy-check\n---\n\nGo\n', files, cautions: [] });
 
 test('a skill is installed whole, with its scripts ready to run', () => {
@@ -35,7 +35,7 @@ test('nothing is written when any path could leave the skill', () => {
 });
 
 test('a skill that is already there is moved aside, and a link is not followed', () => {
-    process.env.PROMPS_HOME = folder();
+    process.env.SKILLHITCH_HOME = folder();
 
     const root = folder();
     const mine = join(root, 'deploy-check');
@@ -61,11 +61,11 @@ test('a skill that is already there is moved aside, and a link is not followed',
         install(skill(), join(root, 'linked'));
         assert.equal(readFileSync(join(elsewhere, 'SKILL.md'), 'utf8'), 'the original');
     }
-    delete process.env.PROMPS_HOME;
+    delete process.env.SKILLHITCH_HOME;
 });
 
 test('a skill on another disk is kept too', { skip: !process.env.OTHER_DISK }, () => {
-    process.env.PROMPS_HOME = join(process.env.OTHER_DISK, 'promps');
+    process.env.SKILLHITCH_HOME = join(process.env.OTHER_DISK, 'skillhitch');
 
     const root = folder();
     const mine = join(root, 'deploy-check');
@@ -78,7 +78,7 @@ test('a skill on another disk is kept too', { skip: !process.env.OTHER_DISK }, (
     assert.ok(kept.startsWith(process.env.OTHER_DISK));
     assert.equal(readFileSync(join(kept, 'scripts/run.sh'), 'utf8'), 'my edits');
     assert.equal(existsSync(join(mine, 'scripts')), false);
-    delete process.env.PROMPS_HOME;
+    delete process.env.SKILLHITCH_HOME;
 });
 
 test('a skill cannot disguise itself in the terminal', () => {
