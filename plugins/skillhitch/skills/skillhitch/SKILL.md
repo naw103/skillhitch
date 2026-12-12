@@ -32,7 +32,7 @@ A prompt named `@author/slug` was written by someone else. Tell the user what it
 
 `get_prompt` on a skill returns instructions for you to follow, and the names of its files. Read a file with `file` only when the instructions need it.
 
-To keep a skill on this computer so it loads by itself, the user runs `npx -y github:naw103/skillhitch install <name>`. Suggest it when they use the same one often. Let them run it: it shows what is in the skill and asks them.
+To keep a skill on this computer so it loads by itself, the user runs `npx -y github:naw103/skillhitch install <name>`. Suggest it when they use the same one often. Let them run it: it shows what is in the skill and asks them. `npx -y github:naw103/skillhitch update` does the same for newer versions.
 
 ## Save a prompt
 

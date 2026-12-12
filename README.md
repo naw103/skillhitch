@@ -47,6 +47,15 @@ skillhitch install @author/release-notes --to codex
 
 It shows the skill's files and anything in it that can run by itself, then asks. A shared skill is someone else's code: read it first. Installing over a skill moves the old one to `~/.skillhitch/replaced`.
 
+See what's changed in the skills you installed, and update them:
+
+```bash
+skillhitch update
+skillhitch update @author/release-notes
+```
+
+It shows every changed line, and anything new that can run by itself, before it asks. The version you had moves to `~/.skillhitch/replaced`, with any edits of your own.
+
 Add `--project` to install only for the project you're in. `skillhitch import --skills` copies the skills you already have, with their text files, to your account. Hidden files are left out.
 
 ## Claude Code
@@ -105,6 +114,7 @@ assess('fix the bug in {{file}}').score; // 25
 | What | Where |
 | --- | --- |
 | Prompts, without an account | `~/.skillhitch/prompts/*.md` |
+| Which skills you installed, and from where | `~/.skillhitch/installed.json` |
 | Your sign-in | `~/.skillhitch/credentials.json`, readable only by you |
 
 Set `SKILLHITCH_HOME` to use another folder. For scripts, make a token in your account's Settings and set `SKILLHITCH_TOKEN`.
